@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TicTacToe.Views.SelectionPage"
+             Title=""
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout>
+            <VerticalStackLayout
+                Margin="20"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <Label 
+                    Text="Welcome to TicTacToe!"
+                    FontSize="Header"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center"/>
+                <Label 
+                    Text="Choose Game Type:"
+                    FontSize="Subtitle"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Button
+                Text="Player vs Player"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Padding="10"
+                Clicked="PlayerVsPlayer_Clicked"/>
+
+            <Button
+                Text="Player vs Computer"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Margin="10"
+                Clicked="PlayerVsComputer_Clicked"/>
+
+            <Entry
+                x:Name="FirstPlayerNameBox"
+                IsVisible="{Binding FirstPlayerVisibility}"
+                Placeholder="{Binding FirstPlayerPlaceholder}"
+                Text="{Binding FirstPlayerText, Mode=TwoWay}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Margin="10"/>
+
+            <Entry
+                x:Name="SecondPlayerTextBox"
+                IsVisible="{Binding SecondPlayerVisibility}"
+                Placeholder="{Binding SecondPlayerPlaceholder}"
+                Text="{Binding SecondPlayerText, Mode=TwoWay}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Margin="10"/>
+
+            <Button
+                IsVisible="{Binding StartGameButtonVisibility}"
+                Text="Start Game"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Padding="10"
+                Clicked="StartGame_Clicked"
+                Margin="10"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
